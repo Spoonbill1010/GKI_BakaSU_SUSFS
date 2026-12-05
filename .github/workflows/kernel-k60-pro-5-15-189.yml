@@ -31,7 +31,9 @@ jobs:
       use_bbg: false
       use_zram: false
       use_rekernel: false
-      # The pinned AOSP r15 tag already includes the four matching 5.15 fixes.
+      # AOSP 5.15.189-r15 已包含此前 r14 流程复核的四项 5.15 修复（0001–0004）。
+      # 0004 在 r15 中由 posixtimer_exec() 实现，旧补丁的反向检查无法识别。
+      # 更换 tag 时复核这些修复是否仍在源码中。SUSFS 继续由 enable_susfs 控制。
       apply_custom_patches: false
       disable_werror: false
       supp_op: false
