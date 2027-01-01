@@ -1,7 +1,7 @@
-name: K60 Pro Android13 5.15.189 BakaSU
-run-name: K60 Pro · 5.15.189-android13 · BakaSU + SUSFS
+name: K60 Pro Android13 5.15.194 BakaSU
+run-name: K60 Pro · 5.15.194-android13 · BakaSU + SUSFS
 
-# 固定为 OS3.0.4.0.VMKCNXM 所需的 GKI 版本。
+# 固定为 OS3.0.305.0.WMKCNXM 所需的 GKI 版本。
 # 实际编译步骤复用 build.yml；本入口只固定版本与功能选择。
 # 同步上游时核对 build.yml 的 workflow_call 输入，保留本机选择。
 # BakaSU 已恢复 SUSFS 构建；在 Actions 页面手动运行。
@@ -18,9 +18,9 @@ jobs:
     with:
       android_version: android13
       kernel_version: "5.15"
-      sub_level: "189"
-      os_patch_level: "2025-09"
-      revision: "r15"
+      sub_level: "194"
+      os_patch_level: "2025-12"
+      revision: "r14"
       ksu_variant: BakaSU
       ksu_branch: main
       clean_build: false
@@ -31,9 +31,9 @@ jobs:
       use_bbg: false
       use_zram: false
       use_rekernel: false
-      # AOSP 5.15.189-r15 已包含此前 r14 流程复核的四项 5.15 修复（0001–0004）。
-      # 0004 在 r15 中由 posixtimer_exec() 实现，旧补丁的反向检查无法识别。
-      # 更换 tag 时复核这些修复是否仍在源码中。SUSFS 继续由 enable_susfs 控制。
+      # 原厂 5.15.194 对应 2025-12_r10（853eb7b6b965），本构建采用上游更新的 r14。
+      # AOSP r14 提交历史已包含 0001–0004 的对应修复：8d9ec1b、fd2a404、c7ea67a/853eb7b、b6b034e。
+      # 更换 tag 时重新复核这些修复。SUSFS 继续由 enable_susfs 控制。
       apply_custom_patches: false
       disable_werror: false
       supp_op: false
